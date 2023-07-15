@@ -45,6 +45,10 @@ Once TLS Inspector has finished inspecting a host, the details of the connection
 - The certificates presented by the server, and any matching root CA certificate from the system
 - Details about the TLS connection, including the protocol version and ciphersuite
 
+The certificates are ordered from most specific to most generic, with the first certificate being the "server" or "leaf" certificate and the last certificate (if present) typically being the root CA certificate. TLS Inspector supports inspecting hosts with up-to a maximum of 10 certificates.
+
+When TLS Inspector is collecting the certificate chain, it asks your iOS device for the appropriate root CA certificate from its collection. Do note, however, that sometimes the exact root CA certificate picked by your device may differ than what you see on other devices. This is typically due to Cross Signing, which is a standard industry practice and not a concern.
+
 ## HTTP Headers
 
 <img src="https://raw.githubusercontent.com/wiki/tls-inspector/tls-inspector/tlsinspector_http_headers.png" height="400px" />
